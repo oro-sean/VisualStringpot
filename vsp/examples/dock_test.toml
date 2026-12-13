@@ -1,0 +1,29 @@
+# Dock test: markers and tape together, checked against positions set by hand.
+# Steps are in the README under "The dock test".  Paths are taken relative to this file.
+
+[input]
+frames = "dock_test/*.JPG"       # the folder of stills from the camera, in the order they were taken
+
+[output]
+dir = "dock_test_out"
+overlays = 20                    # check pictures to look through after the run
+
+[markers]
+size_mm = 22.0                   # the black square, measured on the print with calipers
+fixed_id = 0                     # on the deck
+moving_id = 1                    # on the part that moves
+
+# The tape from the 2022 setup, kept as a second opinion.  Boxes are read off "vsp preview".
+[tape]
+sample_frame = 1
+stripe_box = [1150, 750, 1960, 910]
+patch_box = [650, 290, 930, 470]
+search = [350, 210, 2130, 1200]
+patch_width_mm = 34.0            # length of the patch, end to end, measured with calipers
+stripe_length_mm = 87.0          # optional: only for the cross-check line in the report
+
+[calibration]
+# The positions that were set by hand, in the order they were held: five out, four back.
+holds_mm = [0.0, 10.0, 20.0, 30.0, 40.0, 30.0, 20.0, 10.0, 0.0]
+min_hold_s = 5.0                 # each position was held for 10 s; 5 s of stillness counts as a hold
+tolerance_mm = 1.0               # the pass mark
