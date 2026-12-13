@@ -1,0 +1,24 @@
+# A sailing session: markers only, one known position to set the zero, times lined up with the load-cell log.
+
+[input]
+frames = "2026-06-14_race2/*.JPG"
+clock_offset_s = -2.5            # camera clock minus logger clock was 2.5 s, from a clap seen by both
+
+[output]
+dir = "2026-06-14_race2_out"
+
+[markers]
+size_mm = 22.0
+fixed_id = 0
+moving_id = 1
+
+[measure]
+# invert = true                  # if aft should count as positive and the picture runs the other way
+
+[calibration]
+# gain = 1.004                   # a scale correction, only if the dock test asked for one
+# Before leaving the dock the mast was set at its marked reference position, 20 mm, for ten seconds:
+[[calibration.point]]
+mm = 20.0
+start = "10:02:05"               # as the tool shows times: camera clock plus clock_offset_s
+end = "10:02:15"

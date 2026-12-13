@@ -1,0 +1,5 @@
+# outputs of runs and synthetic sessions made while trying the tool
+/out/
+/synth*/
+*.egg-info/
+.pytest_cache/
