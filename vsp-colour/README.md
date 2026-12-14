@@ -109,9 +109,23 @@ disagree with the patch ruler. `fit_gain = true` uses the scale fitted to them i
 **Unit and end-to-end tests** (`pytest` in this folder, 35 tests): a drawn scene with a known answer, blurred
 in linear light, with shade, a rope across the patch and missing tapes.
 
-**The synthetic benchmark** from the second assessment (the same frames, truth and scoring as
-`visualstringpot-benchmark`): see the pull request for the numbers. Synthetic frames are best cases; they rank
-methods but are not field results.
+**The synthetic benchmark** from the second assessment: the same 5,306 frames (orange stripe and green patch
+seen through a wide-angle lens, the patch 30 mm further from the camera than the stripe, travel 1 to 39 mm,
+with shade, glare, an occluder, droplets and a rope across the travel). Errors are against the true travel
+after a straight-line fit, the same treatment for every row; "own scale" fits the zero only.
+
+| Method | Scale before calibration | RMS error | RMS, own scale | Worst | Readings more than 1 mm out | No reading |
+|---|---|---|---|---|---|---|
+| **vsp-colour, cleaned** | -0.5 % | **0.04 mm** | 0.07 mm | 0.57 mm | 0 % | 0 % |
+| vsp-colour, raw (before spike removal) | -0.5 % | 0.50 mm | 0.50 mm | 22 mm | 0.28 % | 0.28 % |
+| V1.1 best case, 5-sample median | -12.4 % | 0.91 mm | | 2.7 mm | 26.7 % | 0 % |
+| Benchmark colour edges, patch ruler | -1.6 % | 0.06 mm | | 1.3 mm | 0.02 % | 0.53 % |
+| Printed markers, marker ruler (PR 1's main method) | +0.9 % | 0.02 mm | | 0.52 mm | 0 % | 4.8 % |
+
+All 19 raw readings more than 1 mm out were caught as spikes. 4,761 frames were read with both ends of both
+tapes, 460 with one end of the patch hidden (mostly by the rope), 51 with the stripe hidden. It took 2 min 40 s
+on 4 cores (0.1 s of CPU per frame). Synthetic frames are best cases: they rank methods, they are not field
+results.
 
 **Real photos: not yet.** The tool has not seen a real GoPro frame. The first real check is a session where the
 mast is held at positions measured by hand; list them under `[calibration] known` and read the report.
