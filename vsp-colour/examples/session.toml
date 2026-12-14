@@ -1,0 +1,45 @@
+# vsp-colour session config. Paths are relative to this file.
+# All boxes are [x0, y0, x1, y1] in pixels of the full-size photo.
+# Run "vsp-colour learn" after editing: it draws the boxes and what it found on the sample frame.
+
+[input]
+frames = "photos/*.JPG"
+clock_offset_s = 0.0        # camera clock minus logger clock, in seconds
+sample_frame = 0            # which frame (in time order) the boxes below were drawn on
+
+[region]
+crop = [1000, 1100, 3400, 2400]     # everything the tapes can reach over the whole travel, plus a margin
+
+[stripe]                    # the fixed orange stripe
+box = [2200, 1840, 3030, 1990]      # rough box around it on the sample frame
+length_mm = 87.0            # only needed when measure.ruler = "stripe"
+
+[patch]                     # the green patch on the moving part
+box = [1520, 1380, 1810, 1580]      # rough box around it on the sample frame
+length_mm = 34.0            # its length along the stripe, measured with calipers
+
+[colours]
+clusters = 8                # k-means colour clusters learned from a few frames
+learn_frames = 6            # frames spread across the session used to learn them
+lightness_weight = 0.35     # how much brightness counts against colour; lower copes better with shadow
+
+[measure]
+ruler = "patch"             # "patch": the patch length sets mm per pixel (recommended); "stripe": the stripe length
+width_tolerance = 0.03      # a tape whose measured length is off by more than this fraction is not trusted
+
+[filter]
+spike_window = 5            # frames in the running median used to catch single-frame spikes
+spike_mm = 0.5              # a reading further than this from the running median is replaced
+max_gap_s = 3.0             # gaps up to this long are filled by straight lines
+
+[calibration]
+# Positions you know, held still for a few seconds. One point sets the zero; two or more also check the scale.
+# known = [ { time = "2026-06-14 10:02:30", mm = 0.0 }, { time = "2026-06-14 10:03:10", mm = 30.0 } ]
+hold_s = 5.0                # the readings this long around each time are averaged
+fit_gain = false            # true: use the scale fitted to the known points instead of the ruler's
+# offset_mm = 0.0           # or set the zero directly, without known points
+
+[output]
+folder = "out"
+check_every = 250           # write a check picture every this many frames
+workers = 0                 # 0: one per CPU core
